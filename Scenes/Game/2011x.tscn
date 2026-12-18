@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://br6nf80kd3vji" path="res://Sprites/Chars/2011x/2011x.png" id="2_7svly"]
 [ext_resource type="Script" uid="uid://d0wiw4vfgwi87" path="res://Scripts/StateMachine.gd" id="3_je0so"]
 [ext_resource type="Script" uid="uid://cu18b3dy680nf" path="res://Scripts/Game/Chars/2011x/Chase.gd" id="4_je0so"]
-[ext_resource type="Script" uid="uid://thqimprj4igo" path="res://Scripts/Game/Chars/2011x/Drift.gd" id="5_6pl5r"]
+[ext_resource type="Script" uid="uid://thqimprj4igo" path="res://Scripts/Game/Chars/2011x/Spin.gd" id="5_6pl5r"]
 [ext_resource type="Script" uid="uid://d32j6xubdx0tx" path="res://Scripts/Game/Chars/2011x/Walking.gd" id="6_7x0xk"]
 
 [node name="2011x" type="CharacterBody2D" unique_id=999643994 node_paths=PackedStringArray("mySprite", "myStateMachine", "Camera")]
@@ -26,7 +26,7 @@ frame = 27
 [node name="StateMachine" type="Node2D" parent="." unique_id=1999065439 node_paths=PackedStringArray("Parent", "States")]
 script = ExtResource("3_je0so")
 Parent = NodePath("..")
-States = [NodePath("Chase"), NodePath("Drift"), NodePath("Walking")]
+States = [NodePath("Chase"), NodePath("Spin"), NodePath("Walking")]
 metadata/_custom_type_script = "uid://d0wiw4vfgwi87"
 
 [node name="Chase" type="Node2D" parent="StateMachine" unique_id=1303223215 node_paths=PackedStringArray("myStateMachine", "Parent")]
@@ -36,13 +36,13 @@ myStateMachine = NodePath("..")
 Parent = NodePath("../..")
 metadata/_custom_type_script = "uid://cqrfybcyxrvj"
 
-[node name="Drift" type="Node2D" parent="StateMachine" unique_id=812732129 node_paths=PackedStringArray("myStateMachine", "Parent")]
+[node name="Spin" type="Node2D" parent="StateMachine" unique_id=812732129 node_paths=PackedStringArray("myStateMachine", "Parent")]
 script = ExtResource("5_6pl5r")
 myStateMachine = NodePath("..")
 Parent = NodePath("../..")
 metadata/_custom_type_script = "uid://cqrfybcyxrvj"
 
-[node name="Timer" type="Timer" parent="StateMachine/Drift" unique_id=2089451784]
+[node name="Timer" type="Timer" parent="StateMachine/Spin" unique_id=2089451784]
 
 [node name="Walking" type="Node2D" parent="StateMachine" unique_id=2017656924 node_paths=PackedStringArray("myStateMachine", "Parent")]
 script = ExtResource("6_7x0xk")

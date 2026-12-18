@@ -13,7 +13,7 @@ func Loop(delta):
 	tm += abs(p.velocity.x * 0.001) 
 	frame += delta * abs(p.velocity.x / 120)
 	p.mySprite.frame = 15 + wrapi(round(frame),0,4)
-	p.velocity.x = move_toward(p.velocity.x , 0, global.Delta60*7)
+	p.velocity.x = move_toward(p.velocity.x , 0, global.Delta60*12)
 	if wrapi(int(tm),0,2) == 1: p.mySprite.frame = 19
 	if p.velocity.x == 0:
 		Parent.mySprite.frame = 14
