@@ -26,7 +26,6 @@ func DisabledLoop(_delta):
 	pass
 
 func Switch():
-	global.PrintTagged(enabled, self)
 	if enabled: Enabled()
 	else: Disabled()
 

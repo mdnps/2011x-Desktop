@@ -29,12 +29,15 @@ Parent = NodePath("..")
 States = [NodePath("Chase"), NodePath("Spin"), NodePath("Walking")]
 metadata/_custom_type_script = "uid://d0wiw4vfgwi87"
 
-[node name="Chase" type="Node2D" parent="StateMachine" unique_id=1303223215 node_paths=PackedStringArray("myStateMachine", "Parent")]
+[node name="Chase" type="Node2D" parent="StateMachine" unique_id=1303223215 node_paths=PackedStringArray("myStateMachine", "MouseT", "Parent")]
 scale = Vector2(2, 2)
 script = ExtResource("4_je0so")
 myStateMachine = NodePath("..")
+MouseT = NodePath("Timer")
 Parent = NodePath("../..")
 metadata/_custom_type_script = "uid://cqrfybcyxrvj"
+
+[node name="Timer" type="Timer" parent="StateMachine/Chase" unique_id=858026983]
 
 [node name="Spin" type="Node2D" parent="StateMachine" unique_id=812732129 node_paths=PackedStringArray("myStateMachine", "Parent")]
 script = ExtResource("5_6pl5r")
@@ -43,6 +46,7 @@ Parent = NodePath("../..")
 metadata/_custom_type_script = "uid://cqrfybcyxrvj"
 
 [node name="Timer" type="Timer" parent="StateMachine/Spin" unique_id=2089451784]
+wait_time = 0.5
 
 [node name="Walking" type="Node2D" parent="StateMachine" unique_id=2017656924 node_paths=PackedStringArray("myStateMachine", "Parent")]
 script = ExtResource("6_7x0xk")

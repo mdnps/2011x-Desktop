@@ -1,20 +1,31 @@
 extends State
-var Frame = 0.01
+var Frame = 0
 @export var cSize = 64
 @export var myStateMachine: StateMachine
+@export var MouseT: Timer
 var side_offset = 32
 var offset = Vector2(128, 128)
+var with_mouse = false
+
+func _ready() -> void:
+	MouseT.connect('timeout',Timeout)
+
+func Enabled():
+	with_mouse = false
+	Frame = 0
 
 func Loop(Delta):
 	var p = Parent
 
 	#check if inside range for mouse grabbing
 	if abs(p.Diff.x) < cSize && abs(p.Diff.y) < cSize:
+		if !with_mouse: MouseT.start()
+		with_mouse = true
+	if with_mouse:
 		get_viewport().warp_mouse(
-			Vector2(offset.x + side_offset * p.mySide ,offset.y)
-			) 
-		#change state to spinning state
-		myStateMachine.EnabledState = 1
+		Vector2(offset.x + side_offset * p.mySide ,offset.y)
+		) 
+	
 	SpriteSetup()
 	Frame += Delta * 1.2
 	if Frame > 2.1: Frame += Delta * 1.5
@@ -30,3 +41,7 @@ func SpriteSetup():
 	if Frame >= 9 : Frame = 8
 	p.mySprite.frame = round(Frame)
 	p.mySprite.flip_h = p.mySide == -1
+
+func Timeout():
+	if enabled:
+		myStateMachine.EnabledState = 1

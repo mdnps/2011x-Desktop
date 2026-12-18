@@ -17,14 +17,13 @@ func Loop(delta):
 	if wrapi(int(tm),0,2) == 1: p.mySprite.frame = 19
 	if p.velocity.x == 0:
 		Parent.mySprite.frame = 14
-		global.PrintTagged(Walkt.time_left, self)
 		if Walkt.time_left == 0: Walkt.start()
 
 func Enabled():
 	frame = 0
 	tm = 0
-	#Parent.velocity.x /= 2
-	#Parent.mySprite.frame = 15
 
 func Timeout():
-	myStateMachine.EnabledState = 2
+	if enabled:
+		myStateMachine.EnabledState = 2
+		myStateMachine.update()

@@ -34,6 +34,10 @@ func Loop(delta):
 	p.mySprite.flip_h = facing == -1
 
 func input211():
-	x_axis = 0
-	if randi_range(0,2) == 0: x_axis = 1
-	if randi_range(0,3) == 0: x_axis = -1
+	if enabled:
+		x_axis = 0
+		if randi_range(0,1) == 0: x_axis = 1
+		if randi_range(0,3) == 0: x_axis = -1
+		if randi_range(0,5) == 0:
+			myStateMachine.EnabledState = 0
+			myStateMachine.update()
