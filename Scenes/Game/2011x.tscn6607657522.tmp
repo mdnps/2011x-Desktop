@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://sq5jerl4d4ls"]
+
+[ext_resource type="Script" uid="uid://dwhtwf4f3j2oo" path="res://Scripts/Game/Chars/2011x/2011x.gd" id="1_koj1d"]
+[ext_resource type="Texture2D" uid="uid://br6nf80kd3vji" path="res://Sprites/Chars/2011x/2011x.png" id="2_7svly"]
+[ext_resource type="Script" uid="uid://d0wiw4vfgwi87" path="res://Scripts/StateMachine.gd" id="3_je0so"]
+[ext_resource type="Script" uid="uid://cu18b3dy680nf" path="res://Scripts/Game/Chars/2011x/Chase.gd" id="4_je0so"]
+[ext_resource type="Script" uid="uid://thqimprj4igo" path="res://Scripts/Game/Chars/2011x/Drift.gd" id="5_6pl5r"]
+
+[node name="2011x" type="CharacterBody2D" unique_id=999643994 node_paths=PackedStringArray("mySprite", "myStateMachine", "Camera")]
+position = Vector2(1920, 0)
+script = ExtResource("1_koj1d")
+mySprite = NodePath("Sprite2D")
+myStateMachine = NodePath("StateMachine")
+Camera = NodePath("Camera2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1100611196]
+scale = Vector2(4, 4)
+texture = ExtResource("2_7svly")
+hframes = 10
+vframes = 10
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=263107015]
+
+[node name="StateMachine" type="Node2D" parent="." unique_id=1999065439 node_paths=PackedStringArray("Parent", "States")]
+script = ExtResource("3_je0so")
+Parent = NodePath("..")
+States = [NodePath("Chase"), NodePath("Drift")]
+metadata/_custom_type_script = "uid://d0wiw4vfgwi87"
+
+[node name="Chase" type="Node2D" parent="StateMachine" unique_id=1303223215 node_paths=PackedStringArray("myStateMachine", "Parent")]
+scale = Vector2(2, 2)
+script = ExtResource("4_je0so")
+myStateMachine = NodePath("..")
+Parent = NodePath("../..")
+metadata/_custom_type_script = "uid://cqrfybcyxrvj"
+
+[node name="Drift" type="Node2D" parent="StateMachine" unique_id=812732129 node_paths=PackedStringArray("Parent")]
+script = ExtResource("5_6pl5r")
+Parent = NodePath("../..")
+metadata/_custom_type_script = "uid://cqrfybcyxrvj"
