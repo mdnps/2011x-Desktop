@@ -3,16 +3,19 @@ var Frame = 0
 @export var cSize = 64
 @export var myStateMachine: StateMachine
 @export var MouseT: Timer
-var side_offset = 32
-var offset = Vector2(128, 128)
-var with_mouse = false
+var side_offset
+var offset
+var with_mouse
 
 func _ready() -> void:
 	MouseT.connect('timeout',Timeout)
 
 func Enabled():
-	with_mouse = false
 	Frame = 0
+	MouseT.stop()
+	side_offset = 64
+	offset = Vector2(128, 128)
+	with_mouse = false
 
 func Loop(Delta):
 	var p = Parent

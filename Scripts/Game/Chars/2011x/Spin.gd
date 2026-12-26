@@ -20,6 +20,7 @@ func Loop(delta):
 		if Walkt.time_left == 0: Walkt.start()
 
 func Enabled():
+	Walkt.stop()
 	frame = 0
 	tm = 0
 

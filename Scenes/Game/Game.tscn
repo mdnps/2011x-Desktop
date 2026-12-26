@@ -5,4 +5,3 @@
 [node name="Game" type="Node2D" unique_id=2040930166]
 
 [node name="2011x" parent="." unique_id=999643994 instance=ExtResource("1_rdw05")]
-position = Vector2(-152, 416)

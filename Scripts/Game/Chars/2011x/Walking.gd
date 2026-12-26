@@ -30,7 +30,6 @@ func Loop(delta):
 	if sign(p.velocity.x) != x_axis:
 		p.velocity.x =move_toward(p.velocity.x, x_axis, global.Delta60 * 40)
 	
-	p.mySide = facing
 	p.mySprite.flip_h = facing == -1
 
 func input211():
@@ -38,6 +37,6 @@ func input211():
 		x_axis = 0
 		if randi_range(0,1) == 0: x_axis = 1
 		if randi_range(0,3) == 0: x_axis = -1
-		if randi_range(0,5) == 0:
-			myStateMachine.EnabledState = 0
+		if randi_range(0,7) == 0:
+			myStateMachine.EnabledState = 3
 			myStateMachine.update()

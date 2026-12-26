@@ -14,7 +14,8 @@ func _process(_delta: float) -> void:
 	#get if difference beetwen then is negative / positive
 	mySide = sign(Diff.x)
 	#pacman esque wrapping
-	position.x = wrap(position.x, -200, 2120)
+	position.x = wrap(position.x, -200, 1080+800)
+	position.y = wrap(position.y, 0, 1080)
 	move_and_slide()
 	DefineState()
 	Reposition()
