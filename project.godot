@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="P2011X"
+config/name="2011X Desktop"
 config/version="0.0"
 run/main_scene="uid://c0gtowd5hl16n"
 config/features=PackedStringArray("4.8", "GL Compatibility")
